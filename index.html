@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tasheen — Portfolio</title>
+  
+  <!-- Cool developer code icon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+
+  <style>
+    /* Sleek Portfolio Styling */
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0b0f19;
+      color: #94a3b8;
+      max-width: 42rem;
+      margin: 4rem auto;
+      padding: 0 1.5rem;
+      line-height: 1.6;
+    }
+
+    header {
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      color: #f8fafc;
+      font-size: 2.2rem;
+      margin-bottom: 0.2rem;
+      cursor: pointer;
+    }
+
+    .tagline {
+      color: #38bdf8;
+      font-family: monospace;
+      font-size: 0.95rem;
+    }
+
+    h2 {
+      color: #f8fafc;
+      font-size: 1.25rem;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    /* About Section */
+    .about-box {
+      background: #111827;
+      border: 1px solid #1f2937;
+      padding: 1.25rem;
+      border-radius: 8px;
+      color: #cbd5e1;
+      margin-bottom: 2rem;
+    }
+
+    /* Project Cards Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .project-card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      padding: 1.25rem;
+      border-radius: 8px;
+      transition: border-color 0.2s;
+    }
+    .project-card:hover {
+      border-color: #38bdf8;
+    }
+
+    .project-card h3 {
+      color: #f8fafc;
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    /* Links & Buttons */
+    a {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .btn-group {
+      margin-top: 1.5rem;
+    }
+
+    button {
+      font-family: system-ui, sans-serif;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 0.5rem 1rem;
+      margin-right: 0.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #334155;
+    }
+
+    #status-message {
+      margin-top: 1rem;
+      color: #34d399;
+      font-size: 0.9rem;
+      font-family: monospace;
+    }
+
+    /* Easter egg hidden text */
+    .secret {
+      color: #0b0f19;
+      font-size: 0.75rem;
+      margin-top: 4rem;
+      transition: color 0.3s;
+      font-family: monospace;
+    }
+    .secret:hover {
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 id="main-title">Tasheen</h1>
+    <p class="tagline">student, builder, &  explorer</p>
+  </header>
+
+  <section class="about-box">
+    <p>Tasheen here. I like building things, messing around with code, and exploring new places. Passionate about taekwondo and python.</p>
+  </section>
+
+  <section>
+    <h2>Games</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <h3>Snake Protocol 🐍</h3>
+        <p>A classic arcade throwback built for high-speed reflexes.</p>
+        <a href="https://www.snakegame.net" target="_blank">Launch Project →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Interactive Console</h2>
+    <div class="btn-group">
+      <button id="boom-btn">⚡ Run Diagnostic</button>
+      <button id="clear">Clear Log</button>
+    </div>
+    <p id="status-message"></p>
+  </section>
+
+  <p class="secret">root@tasheen-portfolio:~# portfolio_v1.0 loaded successfully.</p>
+
+  <script>
+    const title = document.getElementById("main-title");
+    const boomBtn = document.getElementById("boom-btn");
+    const clearBtn = document.getElementById("clear");
+    const statusMsg = document.getElementById("status-message");
+
+    // Click your name for a fun state change
+    title.addEventListener("click", () => {
+      if (title.textContent === "Tasheen") {
+        title.textContent = "Tasheen (Hi lol)";
+      } else {
+        title.textContent = "Tasheen";
+      }
+    });
+
+    // Diagnostic button
+    boomBtn.addEventListener("click", () => {
+      statusMsg.textContent = "> Status: All systems optimal. Ready to build the future.";
+    });
+
+    // Clear button
+    clearBtn.addEventListener("click", () => {
+      statusMsg.textContent = "";
+    });
+  </script>
+
+</body>
+</html>
